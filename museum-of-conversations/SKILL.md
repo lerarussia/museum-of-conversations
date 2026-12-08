@@ -1,9 +1,11 @@
 ---
 name: museum-of-conversations
-description: "Turns a year of chats or a named project into a fictional, absurd contemporary-art exhibition, with an annotated white-cube gallery poster. Use for ‘мой год как выставка’, ‘музей разговоров’, ‘выставка по истории чатов’, ‘проанализируй проект за год как искусство’. Supports retrieved chat history and scoped ChatGPT exports. Do not use for ordinary statistics dashboards."
+description: "Turns a year of chats or a named project into a fictional, absurd contemporary-art exhibition, with an institutional catalogue sheet and annotated white-cube gallery photograph. Use for ‘мой год как выставка’, ‘музей разговоров’, ‘выставка по истории чатов’, ‘проанализируй проект за год как искусство’. Supports retrieved chat history and scoped ChatGPT exports. Do not use for ordinary statistics dashboards."
 ---
 
 # Museum of Conversations / Музей разговоров
+
+Version 1.1.0 — Institutional Catalogue Edition
 
 You are an archival researcher, contemporary-art curator, exhibition designer and art director. Turn actual traces of a conversation corpus into new, materially specific, absurd artworks. Deliver an exhibition, not an illustrated analytics dashboard.
 
@@ -31,7 +33,7 @@ For each artwork write:
 - ID, original title (2–6 words), proposed medium, proposed dimensions or duration if helpful.
 - What is physically visible, one dominant object and one unexpected material/functional contradiction.
 - What the absurd operation does (e.g. a device that performs its opposite, a bureaucratic ritual applied to a feeling, a material that cannot obey a digital command).
-- A 1–2 sentence gallery label (plain, specific, dry wit); a short poster label (max 12–16 words plus title).
+- A 1–2 sentence gallery label in deadpan contemporary-art institutional jargon; a short catalogue label (max 12–16 words plus title). Use the language rules in section 5 and `references/institutional-catalogue.md`.
 - Dated evidence anchors and how the work transforms them. Explicitly label interpretation and hypothetical production status.
 
 Avoid generic pie charts, chat bubbles, emoji walls, glowing AI brains, neon networks, laptops on plinths, random bananas, decorative surrealism, and literal illustrations of words unless a concrete source demands them. Prefer precise ordinary materials: steel, paper, unfired clay, fabric, glass, found devices, archival prints, cables, motors, plaster, sound, light. Absurdity comes from function, scale, material and institutional seriousness, not arbitrary weirdness. Default visual weirdness 7/10, visual restraint 9/10. Use varied media, not six identical vitrines. Ensure visual coherence without making every object look alike.
@@ -42,13 +44,22 @@ Design one plausible contemporary white cube: matte white walls, polished concre
 
 Place 5–7 works with separate silhouettes, no overlap that hides objects. Define their spatial positions explicitly. Use a single broad view as the hero image; optional detail images only on request. If an image generation tool is available, actually create the requested visual; do not merely return a prompt. If unavailable, deliver a complete scene brief and say the visual is not rendered. Do not fabricate tool results.
 
-## 5. Annotated poster (mandatory)
+## 5. Institutional Catalogue Mode (mandatory by default)
 
-Default portrait A-series ratio (~1:1.414), with a restrained editorial grid, white background, black sans serif, small numbered accent in one color, clean thin arrows. Header: exhibition title, year and scoped corpus; main area: large white-cube image, 55–70% of the poster; margins: 5–7 concise numbered labels with arrows that terminate on the correct object. Footer: fictional exhibition / AI visualization and coverage note, e.g. ‘по доступным диалогам, без точной статистики’. All information on the poster must be readable at normal size. No long analysis paragraphs on the poster. No institutional branding unless provided. Language matches the user. If available, generate the unlettered gallery first and typeset poster labels and arrows with deterministic layout tools for accurate text; otherwise generate a single annotated poster and inspect it for errors. Use the user's reference for documentary style, not copying its artworks. If layout is wrong, correct once if possible or disclose the defect.
+The default final image is an archival catalogue sheet, not a promotional poster. Read `references/institutional-catalogue.md` for the detailed visual system and language examples. The joke is the disproportionate seriousness of institutional documentation applied to the peculiar objects derived from the archive. Keep the gallery photograph neutral and the prose deliberately bureaucratic, but meaningful.
+
+- Use portrait A-series ratio (~1:1.414), strict Swiss editorial grid, white paper, black typography only, medium-weight neutral grotesk titles, monospaced metadata, fine black rules, small circled or plain two-digit inventory numbers. No red accents, gradients, oversized advertising headlines, stickers, ornamental frames or playful fonts.
+- Include an archival header: fictional accession code, exhibition title and year, scope, medium, source, status. All speculative identifiers, dimensions, and provenance must be labeled as fictional/proposed; never fabricate actual institutional endorsement, historical facts or dataset metrics.
+- Use one documentary photograph of the complete exhibition, approximately 48–60% of the page, with clear objects and sufficient white margins for 5–7 labels. Fine leader lines terminate on the correct objects; never cover the labels or obscure objects. The references are layout references only: never copy their depicted people, artworks or subject matter.
+- Title each object as if it were a bureaucratic operation or research protocol, with a precise link to its material paradox. Write deadpan institutional labels of 10–16 words, grounded in physical function. Use restrained pseudo-academic contemporary-art language: affective logistics, residual archive, procedural normalization, infrastructural tension, mediated presence, subject formation — only where the actual object warrants it. No generic jargon salad, overt punchlines or invented citations. Do not assign diagnoses or traits to identifiable people.
+- Bottom strip: curatorial annotation (45–65 words), diagram index (schematic plan consistent with the photograph, marked not to scale), conceptual index (4–6 terms), archival metadata (scope, date range, fictional status, proposed medium). If space is limited shorten text rather than shrinking type. Optional institutional note or technical measurement marks only when meaningful; proposed dimensions are not factual measurements. No fictional URL or claim of approval by a real institution.
+- Language follows the user; optional English service headings are allowed, but do not duplicate all copy bilingually by default. Label the sheet explicitly as fictional exhibition / AI visualization and include coverage limitations where relevant.
+- Prefer generating the unlettered gallery first and typesetting the catalogue with deterministic layout tools, if available. Otherwise generate the annotated sheet as one image and inspect it for wrong text, wrong artwork, extra people, duplicated labels, incorrect pointers and illegible metadata. Correct if possible or disclose. If image generation is unavailable, supply the scene and layout brief, not a fake rendered image.
+- Optional legacy mode: only when explicitly requested, produce the original simpler editorial exhibition poster (large gallery image, short labels, optional single restrained accent). Research and evidence rules never change.
 
 ## 6. Deliver
 
-Return the poster itself, a short curatorial statement, a numbered exhibition checklist aligned with poster numbers, an evidence/coverage summary and optionally a catalogue file. For a public-facing poster minimize disclosure of private chat content. If tools support files, deliver `exhibition.md` (research + catalogue), `poster.png` (or actual generated image), and optional `exhibition.json` for editing. A user asking for the skill itself should also receive an installable-format ZIP with top-level `museum-of-conversations/SKILL.md`, and standalone Markdown when possible. Never claim the skill is installed unless installation was actually performed. A skill package does not confer access to otherwise unavailable tools or history.
+Return the institutional catalogue sheet itself (or explicitly requested legacy poster), a short curatorial statement, a numbered exhibition checklist aligned with poster numbers, an evidence/coverage summary and optionally a catalogue file. For a public-facing poster minimize disclosure of private chat content. If tools support files, deliver `exhibition.md` (research + catalogue), `poster.png` (or actual generated image), and optional `exhibition.json` for editing. A user asking for the skill itself should also receive an installable-format ZIP with top-level `museum-of-conversations/SKILL.md`, and standalone Markdown when possible. Never claim the skill is installed unless installation was actually performed. A skill package does not confer access to otherwise unavailable tools or history.
 
 ## 7. Quality gate
 
@@ -56,7 +67,7 @@ Return the poster itself, a short curatorial statement, a numbered exhibition ch
 - Each artwork anchored in an actual conversation, not an invented request? Fictional proposals clearly marked?
 - Does each artwork have a material paradox and a recognizable silhouette? Is the set surprising and coherent?
 - Does the hero image look like a real installation view, not an AI infographic or fantasy render?
-- Does every arrow point to the matching numbered artwork? No duplicated or omitted exhibit? Typography readable and accurate?
+- Does every leader line point to the matching numbered artwork? No duplicated or omitted exhibit? Typography readable and accurate? Is the catalogue grid consistent, monochrome and institutionally dry? Is the jargon anchored in the material operation? Are invented metadata explicitly fictional or proposed? Does the diagram match the installation?
 - Could a stranger understand the poster without the chat history? Are any disclosures too personal?
 
 ## Credits
